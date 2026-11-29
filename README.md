@@ -98,11 +98,12 @@ a compositor restart. Live workspace names are captured anew on every
 reload. Renaming a workspace without reloading does not migrate its old
 runtime selector rule; that is Hyprland's native rule behavior.
 
-nullshell owns manual/automatic appearance and publishes it through its Settings
-portal backend. It applies compositor colours through its loaded
-compositor adapter and saves a snapshot. On startup/config reload,
-`appearance.lua` reads that snapshot; missing or invalid state falls back to
-the dark palette. The compositor palette is defined locally.
+nullshell owns manual/automatic appearance, persists the effective mode, and
+publishes it through its Settings portal backend. `appearance.lua` owns the
+compositor palette locally: on startup/config reload it reads the saved mode
+snapshot (falling back to dark when missing or invalid) and registers
+`_G.nullshellAppearance` so live mode changes from nullshell re-apply this
+configuration's colours directly.
 
 Window styling follows the shell's neutral grey and muted blue palette, with 4px inner / 8px
 outer gaps, 4px corners and a soft 12px shadow. Compositor opacity multipliers stay at 1.0; applications may supply transparency.

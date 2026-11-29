@@ -1,5 +1,6 @@
--- Hyprland-only palette adapter. nullshell owns and persists the effective appearance mode.
--- Use the shell's effective mode with this configuration's own colours.
+-- Compositor palette owner. nullshell owns and persists the effective mode;
+-- this module defines Hyprland's colours and exposes _G.nullshellAppearance
+-- for live updates, with a standalone dark fallback when the shell is absent.
 -- Window borders use a quieter blue than the shell's interactive accent.
 local M = {}
 
@@ -44,5 +45,7 @@ function M.apply(mode)
     },
   })
 end
+
+_G.nullshellAppearance = M
 
 return M
